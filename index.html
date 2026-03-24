@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Course Planner</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div id="screen1" class="center">
+<h1>🎓 Student Planner</h1>
+<input id="studentName" placeholder="Enter your name">
+<button onclick="startApp()">Start</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2" style="display:none;">
+
+<header>
+<h2 id="welcomeText"></h2>
+</header>
+
+<div class="quote" id="quoteBox"></div>
+<button onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+<div class="center">
+<button onclick="goToCourses()">📚 Manage Courses</button>
+</div>
+
+</div>
+
+<!-- SCREEN 3 -->
+<div id="screen3" style="display:none;">
+
+<header>
+<h2>Course Planer</h2>
+</header>
+
+<div class="card">
+<h3>Add Course</h3>
+
+<input id="courseCode" placeholder="Course Code">
+<input id="courseName" placeholder="Course Name">
+<input id="lecturerName" placeholder="Lecturer">
+<input id="courseDay" placeholder="Day">
+
+<button onclick="addCourse()">Add Course</button>
+</div>
+
+<div class="card">
+<h3>Search & Sort</h3>
+
+<input id="searchCourse" placeholder="Search course">
+
+<button onclick="searchCourse()">Search</button>
+<button onclick="sortCourses()">Sort by Day</button>
+</div>
+
+<div class="card">
+<h3>Course List</h3>
+
+<table id="courseTable">
+<thead>
+<tr>
+ <th>Code</th>
+<th>Course</th>
+<th>Lecturer</th>
+<th>Day</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<button class="pdfBtn" onclick="downloadPDF()">📄 Download PDF</button>
+
+<div class="center">
+<button onclick="goBack()">⬅ Back</button>
+</div>
+
+</div>
+
+<div class="card">
+<h3>📅 Timetable View</h3>
+<div id="timetable"></div>
+</div>
+
+<button onclick="generateSampleCourses()">🎓 Generate Sample Courses</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
